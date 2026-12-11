@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --color-surface: #F6F1E7; --color-raised: #FFFCF5; --color-ink: #0B132B;
+  --color-muted: #4A5170; --color-line: #7A7F96; --color-accent: #A82924;
+  --color-on-accent: #F6F1E7; --color-gold: #DD9A3C; --color-link: #2F51B7;
+  --color-success: #1F6B45; --color-progress: #8A5A12; --color-bulat: #A82924;
+
+  --font-display: "Young Serif", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.25rem;
+  --text-h2: 1.75rem; --text-h1: clamp(2.25rem, 6vw, 4.5rem);
+
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2.5rem; --space-5: 4rem;
+  --radius-sm: .375rem; --radius-lg: 1rem;
+  --dur-exit: 140ms; --dur-enter: 240ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #0B132B; --color-raised: #121F46; --color-ink: #F6F1E7;
+  --color-muted: #B8BEDA; --color-line: #6C76A3; --color-accent: #DD9A3C;
+  --color-on-accent: #0B132B; --color-link: #91A5E3;
+  --color-success: #7CCB9C; --color-progress: #DD9A3C; --color-bulat: #E0675F;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-surface: #0B132B; --color-raised: #121F46; --color-ink: #F6F1E7;
+    --color-muted: #B8BEDA; --color-line: #6C76A3; --color-accent: #DD9A3C;
+    --color-on-accent: #0B132B; --color-link: #91A5E3;
+    --color-success: #7CCB9C; --color-progress: #DD9A3C; --color-bulat: #E0675F;
+  }
+}
