@@ -1,7 +1,7 @@
 import { mock, simpan } from './mock.js';
 
 export const API_URL = 'https://script.google.com/macros/s/AKfycbwIWoJXSM_9F8etpaGNVkIWfTPgZ74eXbmL9iFIsWbHbU3dk49IP3w-3j2j6NT69viTxg/exec'; // tempel URL Web App (/exec) di sini
-// export const MODE_CONTOH = !API_URL;
+export const MODE_CONTOH = !API_URL;
 
 let clientId = simpan.get('pc-id');
 if (!clientId) {
