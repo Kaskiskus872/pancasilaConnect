@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pancasila Connect: ada yang butuh, ada yang bisa</title>
+  <meta name="description" content="Ruang gotong royong untuk meminta dan menawarkan barang, tenaga, atau keahlian.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#isi" data-skip>Langsung ke isi</a>
+  <header class="top wrap">
+    <a class="brand" href="#/beranda">Pancasila Connect</a>
+    <nav aria-label="Utama">
+      <a href="#/beranda" aria-current="page">Beranda</a>
+      <a href="#/butuh">Butuh Bantuan</a>
+      <a href="#/berbagi">Berbagi Bantuan</a>
+      <a href="#/sosialisasi">Sosialisasi</a>
+    </nav>
+    <button class="btn ghost" type="button" data-tema aria-pressed="false">Mode gelap</button>
+    <button class="btn" type="button" data-buat>Buat posting</button>
+  </header>
+
+  <main id="isi" class="wrap" tabindex="-1">
+    <section data-view="beranda">
+      <div class="hero">
+        <div>
+          <h1>Ada yang butuh, ada yang bisa.</h1>
+          <p class="lede">Sambungkan buku, tenaga, dan keahlianmu dengan tetangga yang memerlukannya. Satu bantuan, satu mata rantai.</p>
+          <div class="row">
+            <a class="btn" href="#/butuh">Lihat yang butuh bantuan</a>
+            <button class="btn ghost" type="button" data-buat="berbagi">Tawarkan bantuan</button>
+          </div>
+        </div>
+        <figure class="rantai">
+          <div id="rantai">
+            <svg viewBox="0 0 300 300" role="img" aria-label="Rantai gotong royong: mata rantai bulat dan persegi yang saling terhubung">
+              <g class="bulat">
+                <circle cx="260" cy="150" r="32"/><circle cx="184" cy="255" r="32"/><circle cx="61" cy="215" r="32"/><circle cx="61" cy="85" r="32"/><circle cx="184" cy="45" r="32"/>
+              </g>
+              <g class="kotak">
+                <rect x="211" y="187" width="56" height="56" rx="8"/><rect x="88" y="227" width="56" height="56" rx="8"/><rect x="12" y="122" width="56" height="56" rx="8"/><rect x="88" y="17" width="56" height="56" rx="8"/><rect x="211" y="57" width="56" height="56" rx="8"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Bulat untuk kebutuhan, persegi untuk tawaran. Terinspirasi lambang sila kedua.</figcaption>
+        </figure>
+      </div>
+      <h2>Baru masuk</h2>
+      <ul class="daftar" id="terbaru" aria-live="polite"><li class="kosong">Memuat posting…</li></ul>
+    </section>
+
+    <section data-view="daftar" hidden>
+      <h1 id="judul-daftar">Butuh Bantuan</h1>
+      <div class="chips" role="group" aria-label="Saring kategori">
+        <button type="button" data-kategori="" aria-pressed="true">Semua</button>
+        <button type="button" data-kategori="pendidikan" aria-pressed="false">Pendidikan</button>
+        <button type="button" data-kategori="sosial" aria-pressed="false">Sosial</button>
+        <button type="button" data-kategori="kesehatan" aria-pressed="false">Kesehatan</button>
+        <button type="button" data-kategori="lingkungan" aria-pressed="false">Lingkungan</button>
+        <button type="button" data-kategori="kemanusiaan" aria-pressed="false">Kemanusiaan</button>
+      </div>
+      <ul class="daftar" id="daftar" aria-live="polite"></ul>
+    </section>
+
+    <section data-view="sosialisasi" hidden>
+      <h1>Sosialisasi</h1>
+      <div id="artikel" class="artikel"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">Jangan mengirim uang. Bertemu di tempat umum. Jangan menulis alamat lengkap, nama anak, atau rincian penyakit.</footer>
+
+  <template id="tpl-post">
+    <li class="post">
+      <span class="tanda" aria-hidden="true"></span>
+      <div>
+        <h3><button type="button" data-f="judul"></button></h3>
+        <p data-f="deskripsi"></p>
+        <p class="meta"><span data-f="kategori"></span>, <span data-f="wilayah"></span>. <span data-f="jumlah"></span></p>
+      </div>
+      <strong class="status" data-f="status"></strong>
+    </li>
+  </template>
+
+  <dialog id="dlg-post" aria-labelledby="t-post">
+    <div class="dlg-head"><h2 id="t-post">Buat posting</h2><button class="btn ghost" type="button" data-tutup>Tutup</button></div>
+    <form id="form-post" novalidate>
+      <label>Jenis<select name="tipe" required><option value="butuh">Saya butuh bantuan</option><option value="berbagi">Saya ingin berbagi</option></select></label>
+      <label>Kategori<select name="kategori" required><option value="pendidikan">Pendidikan</option><option value="sosial">Sosial</option><option value="kesehatan">Kesehatan</option><option value="lingkungan">Lingkungan</option><option value="kemanusiaan">Kemanusiaan</option></select></label>
+      <label>Judul<input name="judul" required minlength="5" maxlength="80"><small></small></label>
+      <label>Deskripsi<textarea name="deskripsi" rows="4" required minlength="20" maxlength="600"></textarea><small></small></label>
+      <label>Wilayah (kelurahan atau kota)<input name="wilayah" required minlength="3" maxlength="60"><small></small></label>
+      <label>Nama tampilan<input name="nama" required minlength="2" maxlength="40" autocomplete="nickname"><small></small></label>
+      <input class="jebakan" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn">Kirim untuk ditinjau</button>
+    </form>
+    <div id="hasil-kode" class="kode" hidden>
+      <p>Posting terkirim dan menunggu ditinjau. Simpan kode kelola ini, karena hanya ditampilkan sekali.</p>
+      <output></output>
+      <button class="btn ghost" type="button" data-salin>Salin kode</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-detail" aria-labelledby="t-detail">
+    <div class="dlg-head"><h2 id="t-detail"></h2><button class="btn ghost" type="button" data-tutup>Tutup</button></div>
+    <p id="d-deskripsi"></p>
+    <ol class="tahap" aria-label="Status bantuan"><li>Terbuka</li><li>Diterima</li><li>Dalam proses</li><li>Selesai</li></ol>
+    <h3>Komentar</h3>
+    <ul id="d-komentar" class="komentar" aria-live="polite"></ul>
+    <form id="form-komentar" novalidate>
+      <label>Nama<input name="nama" required minlength="2" maxlength="40"><small></small></label>
+      <label>Komentar<textarea name="isi" rows="2" required minlength="2" maxlength="400"></textarea><small></small></label>
+      <input class="jebakan" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn">Kirim komentar</button>
+    </form>
+    <details>
+      <summary>Hubungi pemilik secara tertutup</summary>
+      <form id="form-tawaran" novalidate>
+        <label>Nama<input name="nama" required minlength="2" maxlength="40"><small></small></label>
+        <label>Kontak (hanya dibaca pemilik dan admin)<input name="kontak" required minlength="6" maxlength="80"><small></small></label>
+        <label>Pesan<textarea name="pesan" rows="3" required minlength="5" maxlength="400"></textarea><small></small></label>
+        <input class="jebakan" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn">Kirim pesan</button>
+      </form>
+    </details>
+    <details>
+      <summary>Kelola posting saya</summary>
+      <form id="form-kelola" novalidate>
+        <label>Kode kelola<input name="kode" required minlength="12" maxlength="12" autocomplete="off"><small></small></label>
+        <label>Status baru<select name="status"><option>Terbuka</option><option>Diterima</option><option>Dalam proses</option><option>Selesai</option></select></label>
+        <div class="row"><button class="btn" name="aksi" value="ubahStatus">Ubah status</button><button class="btn ghost" name="aksi" value="lihatTawaran">Lihat pesan masuk</button></div>
+      </form>
+      <ul id="d-tawaran" class="komentar" aria-live="polite"></ul>
+    </details>
+    <details>
+      <summary>Laporkan posting</summary>
+      <form id="form-lapor" novalidate>
+        <label>Alasan<input name="alasan" required minlength="5" maxlength="200"><small></small></label>
+        <button class="btn ghost">Kirim laporan</button>
+      </form>
+    </details>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
